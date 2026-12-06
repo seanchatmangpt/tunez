@@ -1,0 +1,18 @@
+{
+    "sourceFile": "lib/tunez_web/components/ui_elements.ex",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1737854097458,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1737854097458,
+            "name": "Commit-0",
+            "content": "defmodule TunezWeb.Components.UIElements do\n  @moduledoc \"\"\"\n  Small, reusable UI elements like icons and avatars.\n  \"\"\"\n  use Phoenix.Component\n\n  @doc \"\"\"\n  Renders a Heroicon icon (outline, solid, mini).\n\n  Use Tailwind classes to control size, color, etc.\n  \"\"\"\n  attr :name, :string, required: true\n  attr :class, :string, default: nil\n\n  def icon(%{name: \"hero-\" <> _} = assigns) do\n    ~H\"\"\"\n    <span class={[@name, @class]} />\n    \"\"\"\n  end\n\n  @doc \"\"\"\n  Renders a circular avatar. Provide a user with `email` or `avatar_url`.\n  \"\"\"\n  attr :user, :any\n  attr :class, :string, default: \"\"\n\n  def avatar(assigns) do\n    assigns = assign(assigns, :seed, avatar_seed(assigns.user))\n\n    ~H\"\"\"\n    <div\n      id={\"avatar_#{@seed}\"}\n      data-seed={@seed}\n      class={[\"avatar w-10 h-10 rounded-full shadow-md\", @class]}\n    >\n      <!-- If you have a direct image for the user: -->\n      <img src={@user.avatar_url || \"/images/default-avatar.png\"} alt=\"User avatar\" />\n    </div>\n    \"\"\"\n  end\n\n  defp avatar_seed(user) do\n    email =\n      to_string(user.email)\n      |> String.trim()\n      |> String.downcase()\n\n    :crypto.hash(:sha256, email)\n    |> Base.encode16(case: :lower)\n  end\nend\n"
+        }
+    ]
+}

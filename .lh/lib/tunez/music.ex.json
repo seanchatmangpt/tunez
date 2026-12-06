@@ -1,0 +1,50 @@
+{
+    "sourceFile": "lib/tunez/music.ex",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 8,
+            "patches": [
+                {
+                    "date": 1737677971262,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1737678214695,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -4,7 +4,8 @@\n \n   resources do\n     resource Tunez.Music.Artist do\n       define :create_artist, action: :create\n+      define :read_artist, action: :read\n     end\n   end\n end\n"
+                },
+                {
+                    "date": 1737678236180,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -4,8 +4,8 @@\n \n   resources do\n     resource Tunez.Music.Artist do\n       define :create_artist, action: :create\n-      define :read_artist, action: :read\n+      define :read_artists, action: :read\n     end\n   end\n end\n"
+                },
+                {
+                    "date": 1737678694157,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,7 +5,8 @@\n   resources do\n     resource Tunez.Music.Artist do\n       define :create_artist, action: :create\n       define :read_artists, action: :read\n+      define :get_artist_by_id, action: :read, get_by: :id\n     end\n   end\n end\n"
+                },
+                {
+                    "date": 1737678891843,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,13 @@\n+defmodule Tunez.Music do\n+  use Ash.Domain,\n+    otp_app: :tunez\n+\n+  resources do\n+    resource Tunez.Music.Artist do\n+      define :create_artist, action: :create\n+      define :read_artists, action: :read\n+      define :get_artist_by_id, action: :read, get_by: :id\n+      define :update_artist, action: :update\n+    end\n+  end\n+end\n"
+                },
+                {
+                    "date": 1737690082192,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -7,19 +7,8 @@\n       define :create_artist, action: :create\n       define :read_artists, action: :read\n       define :get_artist_by_id, action: :read, get_by: :id\n       define :update_artist, action: :update\n+      define :destroy_artist, action: :destroy\n     end\n   end\n end\n-defmodule Tunez.Music do\n-  use Ash.Domain,\n-    otp_app: :tunez\n-\n-  resources do\n-    resource Tunez.Music.Artist do\n-      define :create_artist, action: :create\n-      define :read_artists, action: :read\n-      define :get_artist_by_id, action: :read, get_by: :id\n-    end\n-  end\n-end\n"
+                },
+                {
+                    "date": 1737691848241,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,7 +1,8 @@\n defmodule Tunez.Music do\n   use Ash.Domain,\n-    otp_app: :tunez\n+    otp_app: :tunez,\n+    extensions: [AshPhoenix]\n \n   resources do\n     resource Tunez.Music.Artist do\n       define :create_artist, action: :create\n"
+                },
+                {
+                    "date": 1737746119190,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,6 +10,14 @@\n       define :get_artist_by_id, action: :read, get_by: :id\n       define :update_artist, action: :update\n       define :destroy_artist, action: :destroy\n     end\n+\n+    resource Tunez.Music.Album do\n+      define :create_album, action: :create\n+      define :read_albums, action: :read\n+      define :get_album_by_id, action: :read, get_by: :id\n+      define :update_album, action: :update\n+      define :destroy_album, action: :destroy\n+    end\n   end\n end\n"
+                },
+                {
+                    "date": 1737753772985,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -9,8 +9,10 @@\n       define :read_artists, action: :read\n       define :get_artist_by_id, action: :read, get_by: :id\n       define :update_artist, action: :update\n       define :destroy_artist, action: :destroy\n+\n+      define :search_artists, action: :search, args: [:query]\n     end\n \n     resource Tunez.Music.Album do\n       define :create_album, action: :create\n"
+                }
+            ],
+            "date": 1737677971262,
+            "name": "Commit-0",
+            "content": "defmodule Tunez.Music do\n  use Ash.Domain,\n    otp_app: :tunez\n\n  resources do\n    resource Tunez.Music.Artist do\n      define :create_artist, action: :create\n    end\n  end\nend\n"
+        }
+    ]
+}

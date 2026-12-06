@@ -1,0 +1,38 @@
+{
+    "sourceFile": "lib/tunez/music/changes/update_previous_names.ex",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 5,
+            "patches": [
+                {
+                    "date": 1737748989877,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1737749012253,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,7 +1,19 @@\n defmodule Tunez.Music.Changes.UpdatePreviousNames do\n   use Ash.Resource.Change\n \n   def change(changeset, _opts, _context) do\n-    # The code previously in the body of the anonymous change function\n+    change fn changeset, _context ->\n+             new_name = Ash.Changeset.get_attribute(changeset, :name)\n+             previous_name = Ash.Changeset.get_data(changeset, :name)\n+             previous_names = Ash.Changeset.get_data(changeset, :previous_names)\n+\n+             names =\n+               [previous_name | previous_names]\n+               |> Enum.uniq()\n+               |> Enum.reject(fn name -> name == new_name end)\n+\n+             Ash.Changeset.change_attribute(changeset, :previous_names, names)\n+           end,\n+           where: [changing(:name)]\n   end\n end\n"
+                },
+                {
+                    "date": 1737749023600,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,17 @@\n+defmodule Tunez.Music.Changes.UpdatePreviousNames do\n+  use Ash.Resource.Change\n+\n+  def change(changeset, _opts, _context) do\n+             new_name = Ash.Changeset.get_attribute(changeset, :name)\n+             previous_name = Ash.Changeset.get_data(changeset, :name)\n+             previous_names = Ash.Changeset.get_data(changeset, :previous_names)\n+\n+             names =\n+               [previous_name | previous_names]\n+               |> Enum.uniq()\n+               |> Enum.reject(fn name -> name == new_name end)\n+\n+             Ash.Changeset.change_attribute(changeset, :previous_names, names)\n+           end,\n+           where: [changing(:name)]\n+end\n"
+                },
+                {
+                    "date": 1737749045276,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -11,26 +11,6 @@\n                |> Enum.uniq()\n                |> Enum.reject(fn name -> name == new_name end)\n \n              Ash.Changeset.change_attribute(changeset, :previous_names, names)\n-           end,\n            where: [changing(:name)]\n end\n-defmodule Tunez.Music.Changes.UpdatePreviousNames do\n-  use Ash.Resource.Change\n-\n-  def change(changeset, _opts, _context) do\n-    change fn changeset, _context ->\n-             new_name = Ash.Changeset.get_attribute(changeset, :name)\n-             previous_name = Ash.Changeset.get_data(changeset, :name)\n-             previous_names = Ash.Changeset.get_data(changeset, :previous_names)\n-\n-             names =\n-               [previous_name | previous_names]\n-               |> Enum.uniq()\n-               |> Enum.reject(fn name -> name == new_name end)\n-\n-             Ash.Changeset.change_attribute(changeset, :previous_names, names)\n-           end,\n-           where: [changing(:name)]\n-  end\n-end\n"
+                },
+                {
+                    "date": 1737749069564,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -12,5 +12,6 @@\n                |> Enum.reject(fn name -> name == new_name end)\n \n              Ash.Changeset.change_attribute(changeset, :previous_names, names)\n            where: [changing(:name)]\n+             end\n end\n"
+                },
+                {
+                    "date": 1737749158673,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,17 +1,16 @@\n defmodule Tunez.Music.Changes.UpdatePreviousNames do\n   use Ash.Resource.Change\n \n   def change(changeset, _opts, _context) do\n-             new_name = Ash.Changeset.get_attribute(changeset, :name)\n-             previous_name = Ash.Changeset.get_data(changeset, :name)\n-             previous_names = Ash.Changeset.get_data(changeset, :previous_names)\n+    new_name = Ash.Changeset.get_attribute(changeset, :name)\n+    previous_name = Ash.Changeset.get_data(changeset, :name)\n+    previous_names = Ash.Changeset.get_data(changeset, :previous_names)\n \n-             names =\n-               [previous_name | previous_names]\n-               |> Enum.uniq()\n-               |> Enum.reject(fn name -> name == new_name end)\n+    names =\n+      [previous_name | previous_names]\n+      |> Enum.uniq()\n+      |> Enum.reject(fn name -> name == new_name end)\n \n-             Ash.Changeset.change_attribute(changeset, :previous_names, names)\n-           where: [changing(:name)]\n-             end\n+    Ash.Changeset.change_attribute(changeset, :previous_names, names)\n+  end\n end\n"
+                }
+            ],
+            "date": 1737748989877,
+            "name": "Commit-0",
+            "content": "defmodule Tunez.Music.Changes.UpdatePreviousNames do\n  use Ash.Resource.Change\n\n  def change(changeset, _opts, _context) do\n    # The code previously in the body of the anonymous change function\n  end\nend\n"
+        }
+    ]
+}

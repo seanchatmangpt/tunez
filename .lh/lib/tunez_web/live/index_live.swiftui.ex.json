@@ -1,0 +1,18 @@
+{
+    "sourceFile": "lib/tunez_web/live/index_live.swiftui.ex",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1737829562202,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1737829562202,
+            "name": "Commit-0",
+            "content": "defmodule TunezWeb.IndexLive.SwiftUI do\n  use TunezNative, [:render_component, format: :swiftui]\n\n    def render(assigns, _interface) do\n    ~LVN\"\"\"\n    <Text>Hello, LiveView Native!</Text>\n    \"\"\"\n  end\nend\n"
+        }
+    ]
+}

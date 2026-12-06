@@ -1,0 +1,18 @@
+{
+    "sourceFile": "lib/tunez_web/components/typography.ex",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1737854053593,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1737854053593,
+            "name": "Commit-0",
+            "content": "defmodule TunezWeb.Components.Typography do\n  @moduledoc \"\"\"\n  Basic text components and headings.\n  \"\"\"\n  use Phoenix.Component\n\n  @doc \"\"\"\n  Large heading (h1) for pages.\n  \"\"\"\n  slot :inner_block, required: true\n  def h1(assigns) do\n    ~H\"\"\"\n    <h1 class=\"text-3xl font-bold py-2\">\n      <%= render_slot(@inner_block) %>\n    </h1>\n    \"\"\"\n  end\n\n  @doc \"\"\"\n  Medium heading (h2).\n  \"\"\"\n  slot :inner_block, required: true\n  def h2(assigns) do\n    ~H\"\"\"\n    <h2 class=\"text-xl font-semibold\">\n      <%= render_slot(@inner_block) %>\n    </h2>\n    \"\"\"\n  end\n\n  @doc \"\"\"\n  Renders a label for form fields.\n  \"\"\"\n  attr :for, :string, default: nil\n  slot :inner_block, required: true\n\n  def label(assigns) do\n    ~H\"\"\"\n    <label for={@for} class=\"label cursor-pointer\">\n      <span class=\"label-text\"><%= render_slot(@inner_block) %></span>\n    </label>\n    \"\"\"\n  end\n\n  @doc \"\"\"\n  Renders an error message with a small icon.\n  \"\"\"\n  slot :inner_block, required: true\n\n  def error(assigns) do\n    ~H\"\"\"\n    <p class=\"mt-2 flex items-center text-sm text-error gap-2\">\n      <!-- Icon can be any heroicon as needed -->\n      <span class=\"hero-ExclamationCircleMini w-4 h-4 bg-current\"></span>\n      <%= render_slot(@inner_block) %>\n    </p>\n    \"\"\"\n  end\nend\n"
+        }
+    ]
+}

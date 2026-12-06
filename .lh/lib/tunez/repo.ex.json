@@ -1,0 +1,18 @@
+{
+    "sourceFile": "lib/tunez/repo.ex",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1737753619626,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1737753619626,
+            "name": "Commit-0",
+            "content": "defmodule Tunez.Repo do\n  use AshPostgres.Repo,\n    otp_app: :tunez\n\n  def installed_extensions do\n    # Add extensions here, and the migration generator will install them.\n    [\"ash-functions\", \"pg_trgm\"]\n  end\n\n  # Don't open unnecessary transactions\n  # will default to `false` in 4.0\n  def prefer_transaction? do\n    false\n  end\n\n  def min_pg_version do\n    %Version{major: 14, minor: 13, patch: 0}\n  end\nend\n"
+        }
+    ]
+}

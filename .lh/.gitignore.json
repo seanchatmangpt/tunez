@@ -1,0 +1,18 @@
+{
+    "sourceFile": ".gitignore",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1737854241453,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1737854241453,
+            "name": "Commit-0",
+            "content": "# The directory Mix will write compiled artifacts to.\n/_build/\n\n# If you run \"mix test --cover\", coverage assets end up here.\n/cover/\n\n# The directory Mix downloads your dependencies sources to.\n/deps/\n\n# Where 3rd-party dependencies like ExDoc output generated docs.\n/doc/\n\n# Ignore .fetch files in case you like to edit your project deps locally.\n/.fetch\n\n# If the VM crashes, it generates a dump, let's ignore it too.\nerl_crash.dump\n\n# Also ignore archive artifacts (built via \"mix archive.build\").\n*.ez\n\n# Temporary files, for example, from tests.\n/tmp/\n\n# Ignore package tarball (built via \"mix hex.build\").\ntunez-*.tar\n\n# Ignore assets that are produced by build tools.\n/priv/static/assets/\n\n# Ignore digested assets cache.\n/priv/static/cache_manifest.json\n\n# In case you use Node.js/npm, you want to ignore these.\nnpm-debug.log\n/assets/node_modules/\n\n# Ignore macOS-generated files\n.DS_Store\n\n.lh/"
+        }
+    ]
+}
